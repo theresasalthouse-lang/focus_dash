@@ -1,0 +1,104 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.wrap { padding: 1.5rem; max-width: 620px; }
+.page-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.25rem; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.date-label { font-size: 13px; color: var(--color-text-tertiary); }
+.tab-row { display: flex; gap: 4px; }
+.tab { font-size: 13px; padding: 5px 12px; border-radius: 99px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; font-family: inherit; }
+.tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.section-title { font-size: 11px; letter-spacing: .08em; color: var(--color-text-tertiary); text-transform: uppercase; margin-bottom: .75rem; }
+.goal-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: .75rem; }
+.goal-header { display: flex; align-items: flex-start; gap: 12px; }
+.tick { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--color-border-secondary); flex-shrink: 0; margin-top: 2px; }
+.tick.done { background: #1D9E75; border-color: #1D9E75; display: flex; align-items: center; justify-content: center; }
+.tick.done::after { content: ''; display: block; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translateY(-1px); }
+.goal-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.goal-criterion { font-size: 13px; color: var(--color-text-secondary); margin-top: 3px; }
+.streak-section { margin-top: .75rem; padding-top: .75rem; border-top: 0.5px solid var(--color-border-tertiary); }
+.month-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.month-name { font-size: 11px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 5px; }
+.chevron { font-size: 9px; color: var(--color-text-tertiary); }
+.month-hits { font-size: 11px; color: #1D9E75; font-weight: 500; }
+.dot-grid { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); }
+.dot.hit { background: #1D9E75; border-color: #1D9E75; }
+.dot.today { border: 1.5px solid var(--color-border-primary); }
+.dot.future { background: transparent; border-color: var(--color-border-tertiary); opacity: .4; }
+.streak-foot { display: flex; justify-content: flex-end; }
+.streak-count { font-size: 12px; font-weight: 500; color: #1D9E75; }
+.add-section { margin-top: 1.5rem; }
+.fake-input { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; padding: 9px 12px; font-size: 14px; color: var(--color-text-tertiary); margin-bottom: 8px; }
+.btn-row { display: flex; gap: 8px; }
+.btn { font-size: 13px; padding: 7px 14px; border-radius: 8px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); }
+.btn.primary { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+</style>
+<div class="wrap">
+  <div class="page-title">Success today looks like</div>
+  <div class="top-bar">
+    <span class="date-label">Tuesday, 14 April</span>
+    <div class="tab-row">
+      <button class="tab active">Today</button>
+      <button class="tab">Progress</button>
+    </div>
+  </div>
+  <p class="section-title">Focus goals</p>
+
+  <div class="goal-card">
+    <div class="goal-header">
+      <div class="tick done"></div>
+      <div>
+        <div class="goal-title" style="opacity:.4;text-decoration:line-through;">Land a clinical trials role</div>
+        <div class="goal-criterion">Win: Send one tailored application today</div>
+      </div>
+    </div>
+    <div class="streak-section">
+      <div class="month-row">
+        <span class="month-name"><span class="chevron">▶</span> April 2025</span>
+        <span class="month-hits">9/14</span>
+      </div>
+      <div class="dot-grid">
+        ${Array.from({length:14}, (_,i) => `<div class="dot${i<8?' hit':i===13?' today hit':''}"></div>`).join('')}
+        ${Array.from({length:16}, () => `<div class="dot future"></div>`).join('')}
+      </div>
+      <div class="month-row" style="margin-top:4px;">
+        <span class="month-name" style="opacity:.6"><span class="chevron">▶</span> March 2025</span>
+        <span class="month-hits" style="opacity:.6">21/31</span>
+      </div>
+      <div class="streak-foot"><span class="streak-count">9 day streak</span></div>
+    </div>
+  </div>
+
+  <div class="goal-card">
+    <div class="goal-header">
+      <div class="tick"></div>
+      <div>
+        <div class="goal-title">Build financial runway</div>
+        <div class="goal-criterion">Win: Complete one Upwork proposal</div>
+      </div>
+    </div>
+    <div class="streak-section">
+      <div class="month-row">
+        <span class="month-name"><span class="chevron">▶</span> April 2025</span>
+        <span class="month-hits">6/14</span>
+      </div>
+      <div class="dot-grid">
+        ${Array.from({length:14}, (_,i) => `<div class="dot${[0,1,3,5,7,9].includes(i)?' hit':i===13?' today':''}"></div>`).join('')}
+        ${Array.from({length:16}, () => `<div class="dot future"></div>`).join('')}
+      </div>
+      <div class="streak-foot"><span class="streak-count" style="color:var(--color-text-tertiary)">No streak yet</span></div>
+    </div>
+  </div>
+
+  <div class="add-section">
+    <p class="section-title">Add a goal</p>
+    <div class="fake-input">What matters most right now?</div>
+    <div class="fake-input">Today counts as won when...</div>
+    <div class="btn-row">
+      <button class="btn primary">Add</button>
+      <button class="btn">Clear</button>
+    </div>
+  </div>
+</div>
